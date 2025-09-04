@@ -1,0 +1,17 @@
+- name: Instalar Nginx
+  package:
+    name: nginx
+    state: present
+
+- name: Publicar index.html
+  template:
+    src: index.html.j2
+    dest: /usr/share/nginx/html/index.html
+    mode: '0644'
+
+- name: Habilitar e iniciar Nginx
+  systemd:
+    name: nginx
+    enabled: true
+    state: started
+  notify: Restart nginx
